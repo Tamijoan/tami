@@ -1,1 +1,1238 @@
-placeholder
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" href="favicon-tami.png?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <title>Internationale Strukturen — Tami Mönnig</title>
+  <meta name="description" content="Internationale Unternehmens- und Vermögensstrukturen mit Tami Mönnig.">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #031b2b;
+      --white: #f7f6f4;
+      --muted: rgba(245,243,239,.65);
+      --line: rgba(185,229,235,.22);
+      --sea-glass: #a4dbd6;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter', Arial, sans-serif;
+      --display: clamp(3.4rem,6vw,7rem);
+      --body: .95rem;
+      --meta: .65rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* BASE */
+
+    html, body {
+      background:
+        radial-gradient(
+          ellipse 65% 28% at 92% 13%,
+          rgba(23,124,142,.35),
+          transparent 76%
+        ),
+        radial-gradient(
+          ellipse 58% 34% at 4% 47%,
+          rgba(13,100,128,.36),
+          transparent 76%
+        ),
+        radial-gradient(
+          ellipse 65% 28% at 85% 82%,
+          rgba(18,118,133,.28),
+          transparent 75%
+        ),
+        linear-gradient(
+          155deg,
+          #031b2b 0%,
+          #073b50 38%,
+          #052c41 65%,
+          #021927 100%
+        );
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    p {
+      font-size: var(--body);
+      line-height: 1.8;
+    }
+
+    em {
+      font-weight: 400;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      min-height: 94px;
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--black);
+      position: relative;
+      z-index: 20;
+    }
+
+    nav .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    nav .brand-main {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.025em;
+      color: var(--white);
+    }
+
+    nav .brand-sub {
+      font-family: var(--sans);
+      font-size: .55rem;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: .38em;
+      color: var(--sea-glass);
+    }
+
+    nav .links {
+      display: flex;
+      align-items: center;
+      gap: 1.7rem;
+    }
+
+    nav .links a {
+      font-size: var(--meta);
+      color: var(--muted);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+
+    nav .links a:hover,
+    nav .links a.active {
+      color: var(--white);
+    }
+
+    /* MOBILE MENU BUTTON – DESKTOP AUSGEBLENDET */
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: .75rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .nav-toggle-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .nav-toggle-icon span {
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--sea-glass);
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:first-child {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:last-child {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    /* TYPOGRAPHY */
+
+    h1, h2, h3,
+    .break div,
+    .quote blockquote,
+    .wordmark span {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      font-size: var(--display);
+      line-height: .88;
+    }
+
+    h2 {
+      font-size: clamp(3.2rem,5.5vw,6.6rem);
+      line-height: .93;
+    }
+
+    h3 {
+      font-size: clamp(2.5rem,3.7vw,4.7rem);
+      line-height: .98;
+    }
+
+    h1 em, h2 em, h3 em {
+      color: var(--sea-glass);
+    }
+
+    .meta {
+      font-size: var(--meta);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--sea-glass);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 78vh;
+      padding: 6rem 4vw 4rem;
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 4vw;
+      align-items: end;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        url('international-header.png')
+        center center / cover no-repeat;
+      filter: none;
+      transform: scale(1.015);
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0,0,0,.22) 0%,
+        rgba(0,0,0,.45) 55%,
+        rgba(0,0,0,.82) 100%
+      );
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      line-height: .88;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin-left: auto;
+    }
+
+    .hero-copy p {
+      color: rgba(245,243,239,.82);
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section {
+      padding: 7rem 4vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 5vw;
+      align-items: start;
+    }
+
+    .section h2 {
+      margin-top: 1.1rem;
+    }
+
+    .copy {
+      padding-top: 2.5rem;
+      max-width: 820px;
+    }
+
+    .copy p {
+      margin-bottom: 1.25rem;
+      color: var(--muted);
+    }
+
+    /* THEMENKARTEN MIT HINTERGRUNDBILDERN */
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .topic-card {
+      min-width: 0;
+      min-height: 470px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      background: rgba(247,246,244,.025);
+      isolation: isolate;
+    }
+
+    .topic-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -2;
+      transition: transform .5s ease;
+    }
+
+    .topic-card:nth-child(1)::before {
+      background-image: url('cross-border.png');
+    }
+
+    .topic-card:nth-child(2)::before {
+      background-image: url('business-setup.png');
+    }
+
+    .topic-card:nth-child(3)::before {
+      background-image: url('crypto-wealth.png');
+    }
+
+    .topic-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(3,27,43,.35) 0%,
+        rgba(3,27,43,.55) 40%,
+        rgba(3,27,43,.94) 100%
+      );
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .topic-card:hover::before {
+      transform: scale(1.05);
+    }
+
+    .topic-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .topic-number {
+      font-size: var(--meta);
+      letter-spacing: .18em;
+      color: var(--sea-glass);
+    }
+
+    .topic-card h3 {
+      font-size: clamp(2.8rem,3.7vw,4.7rem);
+      line-height: .92;
+      margin-bottom: 1.25rem;
+      overflow-wrap: anywhere;
+    }
+
+    .topic-card p {
+      color: rgba(247,246,244,.85);
+    }
+
+    /* ZWEIZEILIGE ZWISCHENÜBERSCHRIFT */
+
+    .break {
+      padding: 4rem 4vw;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .break div {
+      font-size: clamp(3.4rem,6vw,7rem);
+      line-height: .95;
+      white-space: normal;
+      overflow-wrap: normal;
+    }
+
+    .break em {
+      display: block;
+      margin-top: .15em;
+      color: var(--sea-glass);
+    }
+
+    /* TAMI FOCUS */
+
+    .focus-section {
+      padding: 7rem 4vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .focus-card {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      min-height: 620px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: rgba(247,246,244,.025);
+    }
+
+    .focus-image {
+      min-height: 620px;
+      background:
+        url('tami-international.png')
+        center 20% / cover no-repeat;
+      filter: none;
+    }
+
+    .focus-content {
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .focus-content h3 {
+      line-height: .98;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .focus-content p {
+      max-width: 650px;
+      color: var(--muted);
+    }
+
+    /* PARTNER / KOOPERATION */
+
+    .partner-section {
+      padding: 7rem 4vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .partner-head {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 5vw;
+      margin-bottom: 3rem;
+    }
+
+    .partner-head h2 {
+      margin-top: 1.1rem;
+    }
+
+    .partner-head p {
+      padding-top: 2.5rem;
+      max-width: 720px;
+      color: var(--muted);
+    }
+
+    .partner-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 0;
+      max-width: 980px;
+      border: 1px solid var(--line);
+      background: rgba(247,246,244,.025);
+    }
+
+    .partner-image {
+      min-height: 360px;
+      overflow: hidden;
+      background: #031b2b;
+    }
+
+    .partner-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(100%);
+    }
+
+    .partner-content {
+      padding: 2.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .partner-label {
+      display: block;
+      margin-bottom: 1.2rem;
+      font-size: var(--meta);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--sea-glass);
+    }
+
+    .partner-content h3 {
+      font-size: clamp(2.5rem,3.7vw,4.7rem);
+      line-height: .95;
+      margin-bottom: 1.2rem;
+    }
+
+    .partner-content p {
+      max-width: 640px;
+      color: var(--muted);
+      margin-bottom: .8rem;
+    }
+
+    /* QUOTE */
+
+    .quote {
+      padding: 7rem 4vw 8rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quote blockquote {
+      max-width: 1200px;
+      font-size: clamp(3.3rem,5.6vw,7rem);
+      line-height: .95;
+      color: rgba(245,243,239,.86);
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 2.2rem;
+      font-family: var(--sans);
+      font-size: var(--meta);
+      font-style: normal;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--sea-glass);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2.5rem;
+      padding: 1.1rem 1.65rem;
+      border: 1px solid var(--sea-glass);
+      border-radius: 999px;
+      background: var(--sea-glass);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: center;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .button:hover {
+      background: var(--white);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* BLUE DEPTH EFFECTS */
+
+    .depth-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .depth-section > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .depth-section::before,
+    .depth-section::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(68px);
+      opacity: .92;
+    }
+
+    .depth-warm::before {
+      width: 720px;
+      height: 720px;
+      right: -220px;
+      top: 4%;
+      background: radial-gradient(
+        circle,
+        rgba(16,115,132,.55) 0%,
+        rgba(9,78,104,.34) 38%,
+        transparent 72%
+      );
+    }
+
+    .depth-warm::after {
+      width: 520px;
+      height: 520px;
+      left: -220px;
+      bottom: -180px;
+      background: radial-gradient(
+        circle,
+        rgba(21,108,123,.34) 0%,
+        rgba(5,60,85,.22) 42%,
+        transparent 73%
+      );
+    }
+
+    .depth-violet::before {
+      width: 760px;
+      height: 560px;
+      left: 32%;
+      top: -300px;
+      background: radial-gradient(
+        ellipse,
+        rgba(11,91,118,.46) 0%,
+        rgba(22,116,132,.29) 43%,
+        transparent 74%
+      );
+    }
+
+    /* WORDMARK */
+
+    .wordmark {
+      padding: 4rem 1rem 2rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .wordmark span {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(5rem,17vw,22rem);
+      line-height: .75;
+      letter-spacing: -.06em;
+      white-space: nowrap;
+      color: rgba(245,243,239,.13);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      padding: 1.2rem 2.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: var(--meta);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(245,243,239,.45);
+    }
+
+    .site-footer .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-footer a:hover {
+      color: var(--white);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      :root {
+        --display: clamp(3rem,12vw,5rem);
+      }
+
+      nav {
+        min-height: 76px;
+        padding: 1rem 1.2rem;
+        gap: 1rem;
+      }
+
+      nav .brand-main {
+        font-size: 1.5rem;
+      }
+
+      /* NEUES MOBILES MENÜ */
+
+      .nav-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+      }
+
+      nav .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: .7rem 1.2rem 1.6rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #031b2b;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 22px 45px rgba(0,0,0,.3);
+        z-index: 50;
+      }
+
+      nav .links.open {
+        display: flex;
+      }
+
+      nav .links a {
+        display: flex;
+        align-items: center;
+        min-height: 58px;
+        padding: 1rem .3rem;
+        border-bottom: 1px solid rgba(185,229,235,.15);
+        font-size: .75rem;
+        line-height: 1.5;
+        letter-spacing: .14em;
+        color: rgba(247,246,244,.78);
+      }
+
+      nav .links a:last-child {
+        border-bottom: 0;
+      }
+
+      nav .links a.active,
+      nav .links a[aria-current="page"] {
+        color: var(--sea-glass);
+      }
+
+      nav .links a:hover,
+      nav .links a:focus-visible {
+        color: var(--sea-glass);
+      }
+
+      .hero,
+      .grid2,
+      .partner-head,
+      .focus-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 72vh;
+        padding: 5rem 1.2rem 3rem;
+      }
+
+      .section,
+      .focus-section,
+      .partner-section,
+      .quote {
+        padding: 4rem 1.2rem;
+      }
+
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topic-card {
+        min-height: 390px;
+      }
+
+      .focus-image {
+        min-height: 480px;
+        background-position: center 15%;
+      }
+
+      .focus-content {
+        padding: 2rem;
+      }
+
+      .partner-card {
+        grid-template-columns: 1fr;
+        max-width: none;
+      }
+
+      .partner-image {
+        min-height: 420px;
+      }
+
+      .break {
+        padding: 3rem 1.2rem;
+      }
+
+      .site-footer {
+        padding: 1.5rem 1.2rem;
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: clamp(2.7rem,11vw,4rem);
+      }
+
+      h2 {
+        font-size: clamp(2.8rem,11vw,4.2rem);
+      }
+
+      .topic-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .topic-card h3 {
+        font-size: clamp(2.7rem,11vw,4.2rem);
+      }
+
+      .break div {
+        font-size: clamp(2.8rem,11vw,4.5rem);
+      }
+
+      .partner-content {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav aria-label="Hauptnavigation">
+    <a
+      class="brand"
+      href="index.html"
+      aria-label="Tami Joan Mönnig – Startseite"
+    >
+      <span class="brand-main">TAMI JOAN</span>
+      <span class="brand-sub">MÖNNIG</span>
+    </a>
+
+    <!-- MOBILER MENÜ-BUTTON -->
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+      aria-label="Menü öffnen"
+    >
+      <span class="nav-toggle-label">Menü</span>
+      <span class="nav-toggle-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <!-- NAVIGATIONSLINKS -->
+
+    <div class="links" id="main-navigation">
+      <a href="index.html">Übersicht</a>
+      <a href="about.html">Über Tami</a>
+      <a href="speaking.html">Speaking</a>
+      <a
+        href="international.html"
+        class="active"
+        aria-current="page"
+      >International</a>
+      <a href="astrologie.html">Astrologie × Finanzen</a>
+      <a
+        href="https://www.krypto-steuern.net/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Krypto-Steuern &#8599;&#65038;</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div>
+        <p class="meta">Internationale Strukturen — 03</p>
+
+        <h1>
+          Dein Leben ist<br>
+          international.<br>
+          <em>
+            Deine Struktur<br>
+            sollte es auch sein.
+          </em>
+        </h1>
+      </div>
+
+      <div class="hero-copy">
+        <p>
+          Für Unternehmer und Investoren,
+          deren Leben, Firmen und Vermögen
+          nicht an einer Landesgrenze aufhören.
+        </p>
+      </div>
+    </section>
+
+    <!-- PERSPEKTIVE -->
+
+    <section class="section depth-section depth-warm">
+      <div class="grid2">
+
+        <div>
+          <p class="meta">01 — Ausgangslage</p>
+
+          <h2>
+            Unternehmertum kennt
+            keine <em>Landesgrenzen.</em>
+          </h2>
+        </div>
+
+        <div class="copy">
+          <p>
+            Die Realität vieler Unternehmer
+            ist längst international.
+
+            Wohnsitz,
+            Firmen,
+            Investments und Konten
+            verteilen sich auf verschiedene Länder.
+
+            Genau da wird es spannend –
+            aber auch schnell kompliziert,
+            wenn man eingleisig denkt.
+          </p>
+
+          <p>
+            Internationale Strukturen
+            gibt es nicht von der Stange.
+
+            Entscheidend ist der Blick aufs Ganze:
+            deine Länder,
+            dein Business,
+            dein Vermögen
+            und deine langfristigen Ziele.
+          </p>
+        </div>
+      </div>
+
+      <!-- THEMENKARTEN -->
+
+      <div class="topic-grid">
+
+        <article class="topic-card">
+          <span class="topic-number">01</span>
+
+          <div>
+            <h3>Cross-<br>Border</h3>
+
+            <p>
+              Leben und Wirtschaften
+              in mehreren Ländern –
+              ohne den Überblick
+              über steuerliche Zusammenhänge
+              zu verlieren.
+            </p>
+          </div>
+        </article>
+
+        <article class="topic-card">
+          <span class="topic-number">02</span>
+
+          <div>
+            <h3>Business<br>Setup</h3>
+
+            <p>
+              Unternehmensstrukturen
+              für Gründer und Unternehmer
+              mit internationalem Fokus –
+              immer passend zur tatsächlichen Lebenssituation.
+            </p>
+          </div>
+        </article>
+
+        <article class="topic-card">
+          <span class="topic-number">03</span>
+
+          <div>
+            <h3>Krypto-<br>Vermögen</h3>
+
+            <p>
+              Krypto-Vermögen
+              im Zusammenspiel
+              mit Wohnsitz,
+              Unternehmen
+              und langfristiger Struktur.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ZWEIZEILIGE ZWISCHENÜBERSCHRIFT -->
+
+    <section class="break depth-section depth-violet">
+      <div>
+        GLOBAL DENKEN.
+        <em>INDIVIDUELL STRUKTURIEREN.</em>
+      </div>
+    </section>
+
+    <!-- TAMI IM FOKUS -->
+
+    <section class="focus-section">
+      <article class="focus-card">
+
+        <div
+          class="focus-image"
+          role="img"
+          aria-label="Tami Mönnig"
+        ></div>
+
+        <div class="focus-content">
+          <p class="meta">02 — Meine Perspektive</p>
+
+          <h3>
+            International denken.<br>
+            <em>Ohne Schema F.</em>
+          </h3>
+
+          <p>
+            Ich bringe meine Erfahrung
+            aus Krypto-Steuern,
+            internationalen Lebensmodellen
+            und grenzüberschreitenden
+            Fragestellungen zusammen.
+
+            Dabei geht es nicht darum,
+            möglichst komplizierte Strukturen
+            zu bauen.
+
+            Sondern darum,
+            eine Lösung zu finden,
+            die wirklich zu deinem Leben,
+            deinem Business
+            und deinem Vermögen passt.
+          </p>
+        </div>
+
+      </article>
+    </section>
+
+    <!-- KOOPERATION -->
+
+    <section class="partner-section depth-section depth-warm">
+      <div class="partner-head">
+
+        <div>
+          <p class="meta">03 — Kooperationen</p>
+
+          <h2>
+            Expertise ergänzen,
+            <em>wo es sinnvoll ist.</em>
+          </h2>
+        </div>
+
+        <p>
+          Je nach Fragestellung
+          arbeite ich mit spezialisierten
+          Partnern zusammen.
+
+          So kommt zusätzliches Fachwissen genau dort dazu,
+          wo ein Fall es braucht –
+          ohne dass daraus automatisch
+          ein gemeinsames Angebot wird.
+        </p>
+
+      </div>
+
+      <!-- DANIEL ALS OPTIONALE KOOPERATION -->
+
+      <article class="partner-card">
+
+        <div class="partner-image">
+          <img
+            src="daniel-reuter.jpg"
+            alt="Daniel Reuter"
+          >
+        </div>
+
+        <div class="partner-content">
+          <span class="partner-label">
+            Kooperationspartner
+          </span>
+
+          <h3>Daniel Reuter</h3>
+
+          <p>
+            Unternehmens-
+            und Vermögensstrukturen · Holdings · Investments
+          </p>
+
+          <p>
+            In ausgewählten Fällen arbeite ich
+            bei Unternehmens- und Vermögensstrukturen
+            mit Daniel Reuter zusammen.
+
+            Seine Perspektive ergänzt
+            meine eigene dort,
+            wo unternehmerische,
+            strukturelle
+            und vermögensstrategische Themen
+            zusammenlaufen.
+          </p>
+        </div>
+
+      </article>
+    </section>
+
+    <!-- WORDMARK -->
+
+    <section class="wordmark">
+      <span>TAMI JOAN</span>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+    <div>© 2026 Tami Mönnig</div>
+
+    <div class="links">
+      <a
+        href="https://www.linkedin.com/in/tami-moennig/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn
+      </a>
+
+      <a
+        href="https://www.instagram.com/tami.moennig/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram
+      </a>
+
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </footer>
+
+  <!-- MOBILE NAVIGATION SCRIPT -->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const nav = document.querySelector('nav');
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('#main-navigation');
+      const navLabel = document.querySelector('.nav-toggle-label');
+
+      if (!nav || !navToggle || !navLinks || !navLabel) {
+        return;
+      }
+
+      function setMenuOpen(isOpen) {
+        navLinks.classList.toggle('open', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Menü schließen' : 'Menü öffnen'
+        );
+        navLabel.textContent = isOpen ? 'Schließen' : 'Menü';
+      }
+
+      navToggle.addEventListener('click', () => {
+        const isOpen =
+          navToggle.getAttribute('aria-expanded') === 'true';
+
+        setMenuOpen(!isOpen);
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('click', event => {
+        if (!nav.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          setMenuOpen(false);
+          navToggle.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 850) {
+          setMenuOpen(false);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

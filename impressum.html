@@ -1,42 +1,682 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Impressum — Tami Mönnig</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box} body{margin:0;background:#050505;color:#f7f6f4;font-family:Inter,sans-serif;font-weight:300}
-nav{height:94px;padding:0 2.5rem;border-bottom:1px solid rgba(247,246,244,.12);display:flex;align-items:center;justify-content:space-between}
-nav a{color:#f7f6f4;text-decoration:none} .brand{font-family:"Cormorant Garamond",serif;font-size:1.9rem}
-.legal{max-width:1000px;margin:0 auto;padding:7rem 4rem 9rem}
-.legal h1{font-family:"Cormorant Garamond",serif;font-size:clamp(4rem,8vw,8rem);font-weight:300;margin:0 0 4rem;line-height:.85}
-.legal h2{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;margin:3rem 0 1rem;color:rgba(247,246,244,.55)}
-.legal p,.legal li{font-size:.9rem;line-height:1.8;color:rgba(247,246,244,.72);max-width:850px}
-.legal a{color:#f7f6f4} footer{border-top:1px solid rgba(247,246,244,.12);padding:1.5rem 2.5rem;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,246,244,.35)}
-@media(max-width:700px){nav{padding:0 1.25rem}.legal{padding:4rem 1.25rem 6rem}}
-</style>
-</head><body>
-<nav><a class="brand" href="index.html">Tami Mönnig</a><a href="index.html">← Zurück</a></nav>
-<main class="legal"><h1>Impressum</h1>
-<h2>Angaben gemäß § 5 TMG</h2>
-<p>TAxMON Consulting LLC</p>
-<p>30 N Gould St Ste R, Sheridan</p>
-<p>82801 Wyoming</p>
-<p>Vereinigte Staaten von Amerika</p>
-<p>Es findet ausdrücklich keine Steuerberatung statt, sondern eine betriebswirtschaftliche Beratung im Rahmen der Grundsätze der Unternehmensberatung.</p>
-<h2>Kontakt</h2>
-<p>Telefon: +49 (0) 1522 3955941</p>
-<p>E-Mail: info@krypto-steuern.net</p>
-<h2>EU-Streitschlichtung</h2>
-<p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:</p>
-<p><a href="https://ec.europa.eu/consumers/odr/">https://ec.europa.eu/consumers/odr/</a></p>
-<p>Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
-<h2>Verbraucherstreitbeilegung/Universalschlichtungsstelle</h2>
-<p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-<p>Quelle:</p>
-<p><a href="https://www.e-recht24.de">https://www.e-recht24.de</a></p></main>
-<footer>© 2026 Tami Mönnig</footer>
-</body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Impressum — Tami Joan Mönnig</title>
+
+  <link rel="icon" type="image/png" href="favicon-tami.png?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #031b2b;
+      --white: #f7f6f4;
+      --muted: rgba(245,243,239,.72);
+      --line: rgba(185,229,235,.22);
+      --sea-glass: #a4dbd6;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter', Arial, sans-serif;
+      --display: clamp(3.4rem,6vw,7rem);
+      --body: .95rem;
+      --meta: .65rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(
+          ellipse 65% 28% at 92% 13%,
+          rgba(23,124,142,.35),
+          transparent 76%
+        ),
+        radial-gradient(
+          ellipse 58% 34% at 4% 47%,
+          rgba(13,100,128,.36),
+          transparent 76%
+        ),
+        radial-gradient(
+          ellipse 65% 28% at 85% 82%,
+          rgba(18,118,133,.28),
+          transparent 75%
+        ),
+        linear-gradient(
+          155deg,
+          #031b2b 0%,
+          #073b50 38%,
+          #052c41 65%,
+          #021927 100%
+        );
+
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      min-height: 94px;
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--black);
+      position: relative;
+      z-index: 20;
+    }
+
+    nav .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    nav .brand-main {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.025em;
+      color: var(--white);
+    }
+
+    nav .brand-sub {
+      font-family: var(--sans);
+      font-size: .55rem;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: .38em;
+      color: var(--sea-glass);
+    }
+
+    nav .links {
+      display: flex;
+      align-items: center;
+      gap: 1.7rem;
+    }
+
+    nav .links a {
+      font-size: var(--meta);
+      color: var(--muted);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+
+    nav .links a:hover,
+    nav .links a.active {
+      color: var(--white);
+    }
+
+    /* MOBILER MENÜ-BUTTON */
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: .75rem 1rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .nav-toggle-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .nav-toggle-icon span {
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--sea-glass);
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    .nav-toggle[aria-expanded="true"]
+    .nav-toggle-icon span:first-child {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"]
+    .nav-toggle-icon span:last-child {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    /* TYPOGRAPHY */
+
+    h1 {
+      font-family: var(--serif);
+      font-size: var(--display);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: .95;
+    }
+
+    .meta {
+      font-size: var(--meta);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--sea-glass);
+    }
+
+    /* LEGAL HEADER */
+
+    .legal-header {
+      padding: 7rem 4vw 4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .legal-header .meta {
+      margin-bottom: 1.5rem;
+    }
+
+    /* LEGAL CONTENT */
+
+    .legal {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 4vw 7rem;
+    }
+
+    .legal-section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .legal-section:first-child {
+      padding-top: 0;
+    }
+
+    .legal-section:last-child {
+      border-bottom: 0;
+    }
+
+    .legal h2 {
+      font-family: var(--sans);
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .16em;
+      line-height: 1.7;
+      text-transform: uppercase;
+      color: var(--sea-glass);
+      margin-bottom: 1.5rem;
+      overflow-wrap: anywhere;
+    }
+
+    .legal p,
+    .legal li {
+      font-size: var(--body);
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 850px;
+    }
+
+    .legal p + p {
+      margin-top: .65rem;
+    }
+
+    .legal .address p + p {
+      margin-top: 0;
+    }
+
+    .legal .notice {
+      margin-top: 1.5rem;
+    }
+
+    .legal a {
+      color: var(--sea-glass);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      overflow-wrap: anywhere;
+      transition: color .2s ease;
+    }
+
+    .legal a:hover {
+      color: var(--white);
+    }
+
+    .legal .source {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    /* WORDMARK */
+
+    .wordmark {
+      padding: 4rem 1rem 2rem;
+      text-align: center;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+    }
+
+    .wordmark span {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(5rem,17vw,22rem);
+      line-height: .75;
+      letter-spacing: -.06em;
+      white-space: nowrap;
+      color: rgba(245,243,239,.13);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      padding: 1.2rem 2.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: var(--meta);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(245,243,239,.5);
+    }
+
+    .site-footer .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-footer a:hover {
+      color: var(--white);
+    }
+
+    .site-footer a[aria-current="page"] {
+      color: var(--sea-glass);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+
+      :root {
+        --display: clamp(3rem,12vw,5rem);
+      }
+
+      nav {
+        min-height: 76px;
+        padding: 1rem 1.2rem;
+        gap: 1rem;
+      }
+
+      nav .brand-main {
+        font-size: 1.5rem;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+      }
+
+      nav .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: .7rem 1.2rem 1.6rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #031b2b;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 22px 45px rgba(0,0,0,.3);
+        z-index: 50;
+      }
+
+      nav .links.open {
+        display: flex;
+      }
+
+      nav .links a {
+        display: flex;
+        align-items: center;
+        min-height: 58px;
+        padding: 1rem .3rem;
+        border-bottom: 1px solid rgba(185,229,235,.15);
+        font-size: .75rem;
+        line-height: 1.5;
+        letter-spacing: .14em;
+        color: rgba(247,246,244,.78);
+      }
+
+      nav .links a:last-child {
+        border-bottom: 0;
+      }
+
+      nav .links a.active,
+      nav .links a[aria-current="page"],
+      nav .links a:hover {
+        color: var(--sea-glass);
+      }
+
+      .legal-header {
+        padding: 4rem 1.2rem 3rem;
+      }
+
+      .legal {
+        padding: 3rem 1.2rem 4rem;
+      }
+
+      .legal-section {
+        padding: 2rem 0;
+      }
+
+      .wordmark {
+        padding: 3rem .5rem 1.5rem;
+      }
+
+      .site-footer {
+        padding: 1.5rem 1.2rem;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .legal h2 {
+        font-size: .7rem;
+        letter-spacing: .12em;
+      }
+
+      .legal p,
+      .legal li {
+        font-size: .9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .nav-toggle-icon span {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav aria-label="Hauptnavigation">
+
+    <a class="brand" href="index.html" aria-label="Tami Joan Mönnig – Startseite">
+      <span class="brand-main">TAMI JOAN</span>
+      <span class="brand-sub">MÖNNIG</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+      aria-label="Menü öffnen"
+    >
+      <span class="nav-toggle-label">Menü</span>
+
+      <span class="nav-toggle-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <div class="links" id="main-navigation">
+      <a href="index.html">Übersicht</a>
+      <a href="about.html">Über Tami</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="international.html">International</a>
+      <a href="astrologie.html">Astrologie × Finanzen</a>
+      <a href="https://www.krypto-steuern.net/" target="_blank" rel="noopener noreferrer">Krypto-Steuern &#8599;&#65038;</a>
+    </div>
+
+  </nav>
+
+  <main>
+
+    <!-- HEADER -->
+
+    <header class="legal-header">
+      <p class="meta">Rechtliche Informationen</p>
+      <h1>Impressum</h1>
+    </header>
+
+    <!-- LEGAL CONTENT -->
+
+    <div class="legal">
+
+      <!-- ANGABEN -->
+
+      <section class="legal-section">
+
+        <h2>Angaben gemäß § 5 TMG</h2>
+
+        <div class="address">
+          <p>TAxMON Consulting LLC</p>
+          <p>30 N Gould St Ste R, Sheridan</p>
+          <p>82801 Wyoming</p>
+          <p>Vereinigte Staaten von Amerika</p>
+        </div>
+
+        <p class="notice">
+          Es findet ausdrücklich keine Steuerberatung statt, sondern eine betriebswirtschaftliche Beratung im Rahmen der Grundsätze der Unternehmensberatung.
+        </p>
+
+      </section>
+
+      <!-- KONTAKT -->
+
+      <section class="legal-section">
+
+        <h2>Kontakt</h2>
+
+        <p>
+          Telefon:
+          <a href="tel:+4915223955941">+49 (0) 1522 3955941</a>
+        </p>
+
+        <p>
+          E-Mail:
+          <a href="mailto:info@krypto-steuern.net">info@krypto-steuern.net</a>
+        </p>
+
+      </section>
+
+      <!-- EU-STREITSCHLICHTUNG -->
+
+      <section class="legal-section">
+
+        <h2>EU-Streitschlichtung</h2>
+
+        <p>
+          Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+        </p>
+
+        <p>
+          <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">
+            https://ec.europa.eu/consumers/odr/
+          </a>
+        </p>
+
+        <p>
+          Unsere E-Mail-Adresse finden Sie oben im Impressum.
+        </p>
+
+      </section>
+
+      <!-- VERBRAUCHERSTREITBEILEGUNG -->
+
+      <section class="legal-section">
+
+        <h2>Verbraucherstreitbeilegung/Universalschlichtungsstelle</h2>
+
+        <p>
+          Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+
+      </section>
+
+      <!-- QUELLE -->
+
+      <section class="legal-section">
+
+        <p class="source">Quelle:</p>
+
+        <p class="source">
+          <a href="https://www.e-recht24.de" target="_blank" rel="noopener noreferrer">
+            https://www.e-recht24.de
+          </a>
+        </p>
+
+      </section>
+
+    </div>
+
+    <!-- WORDMARK -->
+
+    <section class="wordmark" aria-hidden="true">
+      <span>TAMI JOAN</span>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div>© 2026 Tami Mönnig</div>
+
+    <div class="links">
+      <a href="https://www.linkedin.com/in/tami-moennig/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/tami.moennig/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="impressum.html" aria-current="page">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+
+  </footer>
+
+  <!-- MOBILE NAVIGATION SCRIPT -->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const nav = document.querySelector('nav');
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('#main-navigation');
+      const navLabel = document.querySelector('.nav-toggle-label');
+
+      if (!nav || !navToggle || !navLinks || !navLabel) {
+        return;
+      }
+
+      function setMenuOpen(isOpen) {
+
+        navLinks.classList.toggle('open', isOpen);
+
+        navToggle.setAttribute(
+          'aria-expanded',
+          String(isOpen)
+        );
+
+        navToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Menü schließen' : 'Menü öffnen'
+        );
+
+        navLabel.textContent = isOpen ? 'Schließen' : 'Menü';
+      }
+
+      navToggle.addEventListener('click', () => {
+
+        const isOpen =
+          navToggle.getAttribute('aria-expanded') === 'true';
+
+        setMenuOpen(!isOpen);
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', () => {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('click', event => {
+
+        if (!nav.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+
+        if (
+          event.key === 'Escape' &&
+          navToggle.getAttribute('aria-expanded') === 'true'
+        ) {
+          setMenuOpen(false);
+          navToggle.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+
+        if (window.innerWidth > 850) {
+          setMenuOpen(false);
+        }
+      });
+
+    });
+  </script>
+
+</body>
+</html>

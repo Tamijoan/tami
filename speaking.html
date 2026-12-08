@@ -444,6 +444,179 @@
       display: none;
     }
 
+    /* SPEAKING-FORMATE MIT BILDERN */
+
+    .speaking-formats {
+      padding: 7rem 4vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .speaking-format-header {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 5vw;
+      align-items: end;
+    }
+
+    .speaking-format-header h2 {
+      line-height: .88;
+      margin-top: 1.1rem;
+    }
+
+    .speaking-format-copy {
+      max-width: 720px;
+      padding-bottom: .4rem;
+    }
+
+    .speaking-format-copy p {
+      font-size: var(--body);
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .format-feature,
+    .format-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid rgba(200,238,239,.35);
+      border-radius: 2rem;
+      background: #061f2e;
+    }
+
+    .format-feature {
+      min-height: 430px;
+      margin-top: 4rem;
+    }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    .format-card {
+      min-height: 340px;
+    }
+
+    .format-feature::before,
+    .format-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transition: transform .55s ease;
+    }
+
+    .format-feature::after,
+    .format-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(0,0,0,.08) 20%,
+        rgba(0,0,0,.76) 100%
+      );
+    }
+
+    .format-feature:hover::before,
+    .format-card:hover::before {
+      transform: scale(1.035);
+    }
+
+    .format-feature::before {
+      background-image: url('Tami_speaking_stage.png');
+      background-position: center 38%;
+    }
+
+    .format-online::before {
+      background-image: url('speaking-fuerstenberg-bg.webp');
+    }
+
+    .format-hochschule::before {
+      background-image: url('Tami_speaking_teaching.png');
+    }
+
+    .format-konferenz::before {
+      background-image: url('Tami_speaking_panel.png');
+    }
+
+    .format-interview::before {
+      background-image: url('speaking-header.jpeg');
+      background-position: center 38%;
+    }
+
+    .format-content {
+      position: absolute;
+      left: 2rem;
+      right: 2rem;
+      bottom: 2rem;
+      z-index: 1;
+    }
+
+    .format-content .meta {
+      display: block;
+      margin-bottom: .65rem;
+      color: var(--sea-glass);
+    }
+
+    .format-content h3 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem,4vw,4.6rem);
+      font-weight: 300;
+      line-height: .95;
+      letter-spacing: -.035em;
+    }
+
+    @media (max-width: 850px) {
+      .speaking-formats {
+        padding: 4rem 1.2rem;
+      }
+
+      .speaking-format-header,
+      .format-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .speaking-format-copy {
+        margin-top: 2rem;
+      }
+
+      .format-feature {
+        min-height: 380px;
+        margin-top: 3rem;
+      }
+
+      .format-card {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .format-feature,
+      .format-card {
+        min-height: 300px;
+        border-radius: 1.4rem;
+      }
+
+      .format-content {
+        left: 1.4rem;
+        right: 1.4rem;
+        bottom: 1.4rem;
+      }
+
+      .format-content h3 {
+        font-size: clamp(2.4rem,11vw,3.6rem);
+      }
+    }
+
     /* INTERVIEWS & GESPRÄCHE */
 
     .media-intro {
@@ -1061,11 +1234,11 @@
 
           <p>
             Als Dozentin bei den Fachseminaren von Fürstenberg
-            vermittelt Tami Mönnig praxisnahes Fachwissen
+            vermittle ich praxisnahes Fachwissen
             an Steuerberater und Rechtsanwälte.
             Im Rahmen des Zertifizierungslehrgangs
             „Zertifizierter Berater für Kryptowerte und
-            Steuern (WIRE)“ behandelt sie internationale
+            Steuern (WIRE)“ behandle ich internationale
             Krypto-Sachverhalte und die steuerrechtlichen
             Herausforderungen für die Beratungspraxis.
           </p>
@@ -1079,8 +1252,8 @@
           </p>
 
           <p>
-            Ihr Hintergrund im Steuerrecht, ihre Zeit
-            bei EY und ihre Erfahrung als international
+            Mein Hintergrund im Steuerrecht, meine Zeit
+            bei EY und meine Erfahrung als international
             lebende Unternehmerin fließen in die Seminare ein.
           </p>
 
@@ -1093,6 +1266,78 @@
             Zum Zertifizierungslehrgang →
           </a>
         </div>
+
+      </div>
+    </section>
+
+    <!-- SPEAKING-FORMATE MIT BILDERN -->
+
+    <section class="speaking-formats depth-section depth-warm">
+      <div class="speaking-format-header">
+
+        <div>
+          <p class="meta">Speaking · Vorträge · Panels</p>
+
+          <h2>
+            Auf der Bühne.<br>
+            <em>Klartext, live.</em>
+          </h2>
+        </div>
+
+        <div class="speaking-format-copy">
+          <p>
+            Ob Hochschule, Fachkonferenz, Panel oder Online-Workshop:
+            Ich bringe Krypto-Steuern, internationales Steuerrecht
+            und Regulierung so auf die Bühne, dass das Publikum
+            nicht nur zuhört, sondern versteht, was es konkret bedeutet.
+          </p>
+
+          <a
+            class="button"
+            href="mailto:info@krypto-steuern.net?subject=Speaking-Anfrage"
+          >
+            Als Speakerin anfragen →
+          </a>
+        </div>
+
+      </div>
+
+      <article class="format-feature">
+        <div class="format-content">
+          <span class="meta">Fachvortrag</span>
+          <h3>Krypto &amp; internationales Steuerrecht</h3>
+        </div>
+      </article>
+
+      <div class="format-grid">
+
+        <article class="format-card format-online">
+          <div class="format-content">
+            <span class="meta">Online-Workshop</span>
+            <h3>Praxiswissen mit Raum für Fragen</h3>
+          </div>
+        </article>
+
+        <article class="format-card format-hochschule">
+          <div class="format-content">
+            <span class="meta">Hochschule</span>
+            <h3>Gastvorträge für Studierende</h3>
+          </div>
+        </article>
+
+        <article class="format-card format-konferenz">
+          <div class="format-content">
+            <span class="meta">Konferenz</span>
+            <h3>Keynotes und Panels zu Krypto und Regulierung</h3>
+          </div>
+        </article>
+
+        <article class="format-card format-interview">
+          <div class="format-content">
+            <span class="meta">Interview</span>
+            <h3>Podcasts und Mediengespräche</h3>
+          </div>
+        </article>
 
       </div>
     </section>
@@ -1296,7 +1541,7 @@
         <div class="copy">
           <p>
             Ob Keynote, Panel, Workshop oder Kurs –
-            Tami Mönnig bringt Fachwissen, klare Sprache und eine
+            ich bringe Fachwissen, klare Sprache und eine
             verständliche Perspektive auf die wichtigsten Themen rund
             um Krypto, internationale Strukturen und Regulierung.
           </p>

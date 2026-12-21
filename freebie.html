@@ -328,7 +328,12 @@
     .author { display:flex; align-items:center; gap:1.4rem; padding-block:3rem; font-size:.87rem; }
     .author img { width:5.6rem; height:5.6rem; object-fit:cover; object-position:center 10%; border-radius:50%; }
     .signature { display:block; margin-bottom:.45rem; }
-    .cover { width:100%; height:auto; display:block; border-radius:2rem; }
+    .guide-header { position:relative; isolation:isolate; }
+    .guide-header .cover {
+      position:absolute; inset:0 0 0 auto; z-index:-1;
+      width:58%; height:100%; object-fit:cover; object-position:center 13%;
+      mask-image:linear-gradient(to right, transparent, #000 36%);
+    }
     .signup { padding:clamp(1.5rem,3.6vw,4rem); background:rgba(3,27,43,.75); border:1px solid var(--line); border-radius:2rem; }
     .signup input:not([type=checkbox]) { display:block; width:100%; padding:1rem; margin-top:1rem; border:1px solid rgba(164,219,214,.55); border-radius:.65rem; color:white; background:rgba(255,255,255,.045); font:inherit; }
     .signup input::placeholder { color:rgba(255,255,255,.78); }
@@ -344,7 +349,11 @@
     @media (max-width:850px) {
       .split { grid-template-columns:1fr; gap:2.5rem; }
       .wrap { width:calc(100% - 2.4rem); }
-      .cover { max-width:26rem; margin:auto; }
+      .guide-header .cover {
+        width:100%; height:clamp(23rem,90vw,35rem); object-position:center 8%;
+        mask-image:linear-gradient(to bottom, #000 54%, transparent);
+      }
+      .guide-header .wrap { padding-top:clamp(19rem,75vw,29rem); }
       nav .links { gap:0; }
       h1 { font-size:clamp(2.7rem,11vw,5.2rem); }
       h2 { font-size:clamp(2.2rem,8vw,4rem); }
@@ -409,13 +418,13 @@
   </nav>
 
   <main>
-    <section>
+    <section class="guide-header">
       <div class="wrap split">
         <div>
           <h1>Hol dir den mini Krypto-Steuer Guide <em>für fortgeschrittene Investoren.</em></h1>
           <p class="intro">Die wichtigsten Strategien, um teure Fehler zu vermeiden und dem Finanzamt immer einen Schritt voraus zu sein.</p>
         </div>
-        <img class="cover" src="https://wondrous-lemonchiffon-turkey-71.hostingersite.com/wp-content/uploads/2025/10/Mockup-Freebie-Tami-1024x1024.png" width="1024" height="1024" alt="Vorschau des Krypto-Steuer Guides" fetchpriority="high">
+        <img class="cover" src="freebie-header.webp" width="1365" height="2048" alt="Tami Mönnig am Laptop" fetchpriority="high">
       </div>
     </section>
     <section class="waves">

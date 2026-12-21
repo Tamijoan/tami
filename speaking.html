@@ -5,11 +5,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="icon" type="image/png" href="favicon-tami.png?v=2">
+  <link rel="icon" type="image/png" href="optimized/favicon-tami.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="optimized/speaking-header-mobile.webp" fetchpriority="high" media="(max-width: 768px)">
+  <link rel="preload" as="image" href="optimized/speaking-header.webp" fetchpriority="high" media="(min-width: 768.01px)">
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if ('IntersectionObserver' in window) {
+      const photos = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('photo-ready');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '480px 0px' });
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.format-card, #fuerstenberg, .interviews-bg').forEach(el => photos.observe(el));
+      });
+      document.documentElement.classList.add('defer-photos');
+      window.addEventListener('beforeprint', () => document.documentElement.classList.remove('defer-photos'));
+    }
+  </script>
 
   <title>Speaking — Tami Mönnig</title>
   <meta
@@ -18,6 +36,41 @@
   >
 
   <style>
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('optimized/inter.woff2') format('woff2');
+    }
+    :root {
+      --photo-speaking-header: url('optimized/speaking-header.webp');
+      --photo-speaking-fuerstenberg-bg: url('optimized/speaking-fuerstenberg-bg.webp');
+      --photo-about-story-bg: url('optimized/about-story-bg.webp');
+    }
+    @media (max-width: 768px) {
+      :root {
+        --photo-speaking-header: url('optimized/speaking-header-mobile.webp');
+        --photo-speaking-fuerstenberg-bg: url('optimized/speaking-fuerstenberg-bg-mobile.webp');
+        --photo-about-story-bg: url('optimized/about-story-bg-mobile.webp');
+      }
+    }
+    .defer-photos :is(.format-card, #fuerstenberg, .interviews-bg):not(.photo-ready) { --defer-photo: none; }
+
     /* GRUNDEINSTELLUNGEN */
 
     *, *::before, *::after {
@@ -267,7 +320,7 @@
       position: absolute;
       inset: 0;
       background:
-        url('speaking-header.jpeg')
+        var(--photo-speaking-header)
         center 42% / cover no-repeat;
       filter: none;
       transform: scale(1.015);
@@ -385,11 +438,11 @@
     /* DIE DREI BESTEHENDEN SPEAKING-FOTOS */
 
     .card-krypto::before {
-      background-image: url('Tami_speaking_stage.png');
+      background-image: var(--defer-photo, url('optimized/Tami_speaking_stage.webp'));
     }
 
     .card-international::before {
-      background-image: url('Tami_speaking_panel.png');
+      background-image: var(--defer-photo, url('optimized/Tami_speaking_panel.webp'));
     }
 
     .card-regulierung::before {
@@ -533,24 +586,24 @@
     }
 
     .format-fachvortrag::before {
-      background-image: url('Tami_speaking_stage.png');
+      background-image: var(--defer-photo, url('optimized/Tami_speaking_stage.webp'));
       background-position: center 38%;
     }
 
     .format-online::before {
-      background-image: url('speaking-format-workshop.webp');
+      background-image: var(--defer-photo, url('speaking-format-workshop.webp'));
     }
 
     .format-hochschule::before {
-      background-image: url('speaking-hochschule.webp');
+      background-image: var(--defer-photo, url('optimized/speaking-hochschule.webp'));
     }
 
     .format-konferenz::before {
-      background-image: url('Tami_speaking_panel.png');
+      background-image: var(--defer-photo, url('optimized/Tami_speaking_panel.webp'));
     }
 
     .format-interview::before {
-      background-image: url('speaking-format-podcast.webp');
+      background-image: var(--defer-photo, url('speaking-format-podcast.webp'));
       background-position: center 38%;
     }
 
@@ -825,7 +878,7 @@
           rgba(3, 27, 43, .82) 45%,
           rgba(3, 27, 43, .88) 100%
         ),
-        url('speaking-fuerstenberg-bg.webp')
+        var(--defer-photo, var(--photo-speaking-fuerstenberg-bg))
         center center / cover no-repeat;
     }
 
@@ -837,7 +890,7 @@
           rgba(3, 27, 43, .82) 45%,
           rgba(3, 27, 43, .88) 100%
         ),
-        url('about-story-bg.jpg')
+        var(--defer-photo, var(--photo-about-story-bg))
         center center / cover no-repeat;
     }
 
@@ -1354,8 +1407,8 @@
           rel="noopener noreferrer"
         >
           <div class="media-thumbnail">
-            <img
-              src="thumbnail-erbe.png"
+            <img width="1920" height="1080" decoding="async"
+              src="optimized/thumbnail-erbe.webp"
               alt="Erbe und Probleme beim Verkauf"
               loading="lazy"
             >
@@ -1379,8 +1432,8 @@
           rel="noopener noreferrer"
         >
           <div class="media-thumbnail">
-            <img
-              src="thumbnail-nft.png"
+            <img width="1920" height="1080" decoding="async"
+              src="optimized/thumbnail-nft.webp"
               alt="NFTs und Steuerrecht"
               loading="lazy"
             >
@@ -1404,8 +1457,8 @@
           rel="noopener noreferrer"
         >
           <div class="media-thumbnail">
-            <img
-              src="thumbnail-mining.png"
+            <img width="1920" height="1080" decoding="async"
+              src="optimized/thumbnail-mining.webp"
               alt="Mining und Staking"
               loading="lazy"
             >
@@ -1429,8 +1482,8 @@
           rel="noopener noreferrer"
         >
           <div class="media-thumbnail">
-            <img
-              src="thumbnail-international.png"
+            <img width="1920" height="1080" decoding="async"
+              src="optimized/thumbnail-international.webp"
               alt="International Crypto und Exit Tax"
               loading="lazy"
             >
@@ -1454,8 +1507,8 @@
           rel="noopener noreferrer"
         >
           <div class="media-thumbnail">
-            <img
-              src="thumbnail-bitcoin.png"
+            <img width="1920" height="1080" decoding="async"
+              src="optimized/thumbnail-bitcoin.webp"
               alt="Bitcoin verstehen"
               loading="lazy"
             >
@@ -1479,8 +1532,8 @@
           rel="noopener noreferrer"
         >
           <div class="media-thumbnail">
-            <img
-              src="thumbnail-deloitte.png"
+            <img width="1920" height="1080" decoding="async"
+              src="optimized/thumbnail-deloitte.webp"
               alt="Deloitte D.Talks Podcast"
               loading="lazy"
             >

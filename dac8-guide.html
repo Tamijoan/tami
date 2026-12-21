@@ -5,15 +5,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="icon" type="image/png" href="favicon-tami.png?v=2">
+  <link rel="icon" type="image/png" href="optimized/favicon-tami.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="optimized/about-story-bg-mobile.webp" fetchpriority="high" media="(max-width: 768px)">
+  <link rel="preload" as="image" href="optimized/about-story-bg.webp" fetchpriority="high" media="(min-width: 768.01px)">
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/inter.woff2" as="font" type="font/woff2" crossorigin>
 
   <title>DAC8 &amp; neue Regulierungen — Tami Mönnig</title>
   <meta name="description" content="DAC8 ist da. Aber bist du auch darauf vorbereitet?">
   <style>
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('optimized/inter.woff2') format('woff2');
+    }
+    :root {
+      --photo-about-story-bg: url('optimized/about-story-bg.webp');
+    }
+    @media (max-width: 768px) {
+      :root {
+        --photo-about-story-bg: url('optimized/about-story-bg-mobile.webp');
+      }
+    }
+
     /* GRUNDEINSTELLUNGEN */
 
     *, *::before, *::after {
@@ -312,7 +344,7 @@
     .wrap { width:min(91%,1440px); margin:auto; padding-block:clamp(4rem,7vw,8rem); }
     .split { display:grid; grid-template-columns:1.06fr 1fr; gap:6vw; align-items:center; }
     .split > * { min-width:0; }
-    .waves { background:linear-gradient(115deg,rgba(3,27,43,.92),rgba(3,27,43,.72)),url('about-story-bg.jpg') center / cover no-repeat; }
+    .waves { background:linear-gradient(115deg,rgba(3,27,43,.92),rgba(3,27,43,.72)),var(--photo-about-story-bg) center / cover no-repeat; }
     main section { border-bottom:1px solid var(--line); }
     .intro { font:400 clamp(1.8rem,2.6vw,3rem)/1.13 var(--serif); letter-spacing:-.02em; color:var(--white); }
     blockquote { padding-left:1.3rem; border-left:2px solid var(--sea-glass); }
@@ -490,7 +522,7 @@
       </div>
     </section>
     <div class="wrap author">
-      <img src="speaking-format-podcast.webp" alt="Tami Mönnig" width="90" height="90" loading="lazy">
+      <img decoding="async" src="optimized/speaking-format-podcast.webp" alt="Tami Mönnig" width="90" height="90" loading="lazy">
       <p><span class="signature">Tami Mönnig</span>Ex-EY Krypto-Steuerexpertin | Selbst seit 2014 im Krypto-Space</p>
     </div>
   </main>

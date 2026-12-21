@@ -8,13 +8,64 @@
   <title>Über Tami — Tami Mönnig</title>
   <meta name="description" content="Tami Mönnig: Digitale Nomadin, Speakerin, Astrologin und Steuerrechtlerin mit Fokus auf Krypto-Steuern.">
 
-  <link rel="icon" type="image/png" href="favicon-tami.png?v=2">
+  <link rel="icon" type="image/png" href="optimized/favicon-tami.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="optimized/Tami_about_header-mobile.webp" fetchpriority="high" media="(max-width: 768px)">
+  <link rel="preload" as="image" href="optimized/Tami_about_header.webp" fetchpriority="high" media="(min-width: 768.01px)">
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if ('IntersectionObserver' in window) {
+      const photos = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('photo-ready');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '480px 0px' });
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.story-gallery-background, .journey-card').forEach(el => photos.observe(el));
+      });
+      document.documentElement.classList.add('defer-photos');
+      window.addEventListener('beforeprint', () => document.documentElement.classList.remove('defer-photos'));
+    }
+  </script>
 
   <style>
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('optimized/inter.woff2') format('woff2');
+    }
+    :root {
+      --photo-tami-about-header: url('optimized/Tami_about_header.webp');
+      --photo-about-story-bg: url('optimized/about-story-bg.webp');
+    }
+    @media (max-width: 768px) {
+      :root {
+        --photo-tami-about-header: url('optimized/Tami_about_header-mobile.webp');
+        --photo-about-story-bg: url('optimized/about-story-bg-mobile.webp');
+      }
+    }
+    .defer-photos :is(.story-gallery-background, .journey-card):not(.photo-ready) { --defer-photo: none; }
+
     :root {
       --ocean-deep: #031b2b;
       --ocean: #052b3e;
@@ -239,7 +290,7 @@
       position: absolute;
       inset: 0;
       background:
-        url('Tami_about_header.png')
+        var(--photo-tami-about-header)
         center center / cover no-repeat;
       filter: none;
       z-index: -2;
@@ -314,7 +365,7 @@
           rgba(3, 27, 43, .82) 45%,
           rgba(3, 27, 43, .88) 100%
         ),
-        url('about-story-bg.jpg')
+        var(--defer-photo, var(--photo-about-story-bg))
         center center / cover no-repeat;
     }
 
@@ -520,15 +571,15 @@
     }
 
     .journey-card-international::before {
-      background-image: url('about-international.png');
+      background-image: var(--defer-photo, url('optimized/about-international.webp'));
     }
 
     .journey-card-speaking::before {
-      background-image: url('about-speaking.png');
+      background-image: var(--defer-photo, url('optimized/about-speaking.webp'));
     }
 
     .journey-card-krypto::before {
-      background-image: url('about-krypto.png');
+      background-image: var(--defer-photo, url('optimized/about-krypto.webp'));
     }
 
     .journey-top {
@@ -1050,8 +1101,8 @@
         <div class="container gallery-grid">
 
           <figure class="travel-photo">
-            <img
-              src="Tami_about_brazil.png"
+            <img width="1280" height="1706" decoding="async"
+              src="optimized/Tami_about_brazil.webp"
               alt="Tami auf ihrer Reise nach Brasilien"
               loading="lazy"
             >
@@ -1059,8 +1110,8 @@
           </figure>
 
           <figure class="travel-photo">
-            <img
-              src="Tami_about_peru.png"
+            <img width="1481" height="1222" decoding="async"
+              src="optimized/Tami_about_peru.webp"
               alt="Tamis Arbeitsalltag in Peru"
               loading="lazy"
             >
@@ -1068,8 +1119,8 @@
           </figure>
 
           <figure class="travel-photo">
-            <img
-              src="Tami_about_cruise.png"
+            <img width="1152" height="1536" decoding="async"
+              src="optimized/Tami_about_cruise.webp"
               alt="Tamis Reise von den USA nach Australien"
               loading="lazy"
             >

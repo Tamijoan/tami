@@ -5,16 +5,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="icon" type="image/png" href="favicon-tami.png?v=2">
+  <link rel="icon" type="image/png" href="optimized/favicon-tami.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="astrology-header.webp" fetchpriority="high">
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if ('IntersectionObserver' in window) {
+      const photos = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('photo-ready');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '480px 0px' });
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.astrology-portrait, .reading-section, .testimonials').forEach(el => photos.observe(el));
+      });
+      document.documentElement.classList.add('defer-photos');
+      window.addEventListener('beforeprint', () => document.documentElement.classList.remove('defer-photos'));
+    }
+  </script>
 
   <title>Astrologie × Finanzen — Tami Joan Mönnig</title>
   <meta name="description" content="Astrologie als zusätzliche Perspektive auf Karriere, Geld, Unternehmertum und bewusste Entscheidungen. Horoskop-Readings mit Tami Joan Mönnig.">
 
   <style>
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('optimized/inter.woff2') format('woff2');
+    }
+    :root {
+      --photo-tami-astrology: url('optimized/Tami_astrology.webp');
+      --photo-astrology-reading-bg: url('optimized/astrology-reading-bg.webp');
+      --photo-astrology-testimonials-bg: url('optimized/astrology-testimonials-bg.webp');
+    }
+    @media (max-width: 768px) {
+      :root {
+        --photo-tami-astrology: url('optimized/Tami_astrology-mobile.webp');
+        --photo-astrology-reading-bg: url('optimized/astrology-reading-bg-mobile.webp');
+        --photo-astrology-testimonials-bg: url('optimized/astrology-testimonials-bg-mobile.webp');
+      }
+    }
+    .defer-photos :is(.astrology-portrait, .reading-section, .testimonials):not(.photo-ready) { --defer-photo: none; }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -356,7 +408,7 @@
     }
 
     .astrology-portrait {
-      background: url('Tami_astrology.png') center / cover no-repeat;
+      background: var(--defer-photo, var(--photo-tami-astrology)) center / cover no-repeat;
       filter: none;
     }
 
@@ -382,7 +434,7 @@
           rgba(3, 27, 43, .80),
           rgba(3, 27, 43, .88)
         ),
-        url('astrology-reading-bg.jpg')
+        var(--defer-photo, var(--photo-astrology-reading-bg))
         center center / cover no-repeat;
     }
 
@@ -576,7 +628,7 @@
           rgba(3, 27, 43, .80),
           rgba(3, 27, 43, .88)
         ),
-        url('astrology-testimonials-bg.webp')
+        var(--defer-photo, var(--photo-astrology-testimonials-bg))
         center center / cover no-repeat;
     }
 

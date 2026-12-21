@@ -5,16 +5,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="icon" type="image/png" href="favicon-tami.png?v=2">
+  <link rel="icon" type="image/png" href="optimized/favicon-tami.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="international-header.webp" fetchpriority="high">
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if ('IntersectionObserver' in window) {
+      const photos = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('photo-ready');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '480px 0px' });
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.experience-bg, .topic-card, .focus-image').forEach(el => photos.observe(el));
+      });
+      document.documentElement.classList.add('defer-photos');
+      window.addEventListener('beforeprint', () => document.documentElement.classList.remove('defer-photos'));
+    }
+  </script>
 
   <title>International leben — Tami Mönnig</title>
   <meta name="description" content="Tami Mönnig über internationales Leben, digitales Nomadentum und den fachlichen Blick auf grenzüberschreitende Entscheidungen.">
 
   <style>
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('optimized/inter.woff2') format('woff2');
+    }
+    :root {
+      --photo-about-story-bg: url('optimized/about-story-bg.webp');
+    }
+    @media (max-width: 768px) {
+      :root {
+        --photo-about-story-bg: url('optimized/about-story-bg-mobile.webp');
+      }
+    }
+    .defer-photos :is(.experience-bg, .topic-card, .focus-image):not(.photo-ready) { --defer-photo: none; }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -380,15 +428,15 @@
     }
 
     .topic-card:nth-child(1)::before {
-      background-image: url('cross-border.png');
+      background-image: var(--defer-photo, url('optimized/cross-border.webp'));
     }
 
     .topic-card:nth-child(2)::before {
-      background-image: url('business-setup.png');
+      background-image: var(--defer-photo, url('optimized/business-setup.webp'));
     }
 
     .topic-card:nth-child(3)::before {
-      background-image: url('crypto-wealth.png');
+      background-image: var(--defer-photo, url('optimized/crypto-wealth.webp'));
     }
 
     .topic-card::after {
@@ -472,7 +520,7 @@
     .focus-image {
       min-height: 620px;
       background:
-        url('tami-international.png')
+        var(--defer-photo, url('optimized/tami-international.webp'))
         center 20% / cover no-repeat;
       filter: none;
     }
@@ -891,7 +939,7 @@
           rgba(3, 27, 43, .82) 45%,
           rgba(3, 27, 43, .88) 100%
         ),
-        url('about-story-bg.jpg')
+        var(--defer-photo, var(--photo-about-story-bg))
         center center / cover no-repeat;
     }
   </style>
@@ -1155,8 +1203,8 @@
       <article class="partner-card">
 
         <div class="partner-image">
-          <img
-            src="daniel-reuter.jpg"
+          <img width="1080" height="1350" decoding="async" loading="lazy"
+            src="optimized/daniel-reuter.webp"
             alt="Daniel Reuter"
           >
         </div>

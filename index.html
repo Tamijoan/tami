@@ -4,16 +4,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="favicon-tami.png">
+  <link rel="icon" type="image/png" href="optimized/favicon-tami.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="optimized/about-tami-mobile.webp" fetchpriority="high" media="(max-width: 768px)">
+  <link rel="preload" as="image" href="optimized/about-tami.webp" fetchpriority="high" media="(min-width: 768.01px)">
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="optimized/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if ('IntersectionObserver' in window) {
+      const photos = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('photo-ready');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '480px 0px' });
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.resources-section, #card-speaking, #card-international, #card-astrology').forEach(el => photos.observe(el));
+      });
+      document.documentElement.classList.add('defer-photos');
+      window.addEventListener('beforeprint', () => document.documentElement.classList.remove('defer-photos'));
+    }
+  </script>
 
   <title>Tami Mönnig</title>
   <meta name="description" content="Tami Mönnig — Krypto-Steuern, internationale Strukturen, Vorträge, digitales Nomadentum und Astrologie × Finanzen.">
 
   <style>
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('optimized/ofl-instrumentserif-InstrumentSerif-Italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('optimized/inter.woff2') format('woff2');
+    }
+    :root {
+      --photo-about-tami: url('optimized/about-tami.webp');
+      --photo-international-strand: url('optimized/international-strand.webp');
+      --photo-astrology: url('optimized/astrology.webp');
+      --photo-about-story-bg: url('optimized/about-story-bg.webp');
+    }
+    @media (max-width: 768px) {
+      :root {
+        --photo-about-tami: url('optimized/about-tami-mobile.webp');
+        --photo-international-strand: url('optimized/international-strand-mobile.webp');
+        --photo-astrology: url('optimized/astrology-mobile.webp');
+        --photo-about-story-bg: url('optimized/about-story-bg-mobile.webp');
+      }
+    }
+    .defer-photos :is(.resources-section):not(.photo-ready) { --defer-photo: none; }
+    @media (max-width: 768px) {
+      .defer-photos :is(#card-speaking, #card-international, #card-astrology):not(.photo-ready) { --defer-photo: none; }
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -104,7 +162,7 @@
     }
 
     #card-about .card-bg {
-      background-image: url('about-tami.webp');
+      background-image: var(--photo-about-tami);
     }
 
     #card-crypto .card-bg {
@@ -112,16 +170,16 @@
     }
 
     #card-speaking .card-bg {
-      background-image: url('speaking.webp');
+      background-image: var(--defer-photo, url('speaking.webp'));
       background-position: 35% center;
     }
 
     #card-international .card-bg {
-      background-image: url('international-strand.webp');
+      background-image: var(--defer-photo, var(--photo-international-strand));
     }
 
     #card-astrology .card-bg {
-      background-image: url('astrology.webp');
+      background-image: var(--defer-photo, var(--photo-astrology));
       background-position: 65% center;
     }
 
@@ -291,7 +349,7 @@
           rgba(3, 27, 43, .82) 45%,
           rgba(3, 27, 43, .88) 100%
         ),
-        url('about-story-bg.jpg')
+        var(--defer-photo, var(--photo-about-story-bg))
         center center / cover no-repeat;
       padding: 7rem 2rem 8rem;
       border-bottom: 1px solid rgba(247,246,244,.12);
@@ -836,22 +894,22 @@
 
     <div class="logo-row">
       <div class="logo-item">
-        <img src="logo-oecd.png" alt="OECD">
+        <img style="aspect-ratio: 2172 / 724" decoding="async" loading="lazy" src="optimized/logo-oecd.webp" alt="OECD">
       </div>
       <div class="logo-item">
-        <img src="logo-uni-malta.png" alt="Universität Malta">
+        <img style="aspect-ratio: 1961 / 802" decoding="async" loading="lazy" src="optimized/logo-uni-malta.webp" alt="Universität Malta">
       </div>
       <div class="logo-item">
-        <img src="logo-deloitte.png" alt="Deloitte">
+        <img style="aspect-ratio: 2172 / 724" decoding="async" loading="lazy" src="optimized/logo-deloitte.webp" alt="Deloitte">
       </div>
       <div class="logo-item">
-        <img src="logo-bitcoin-verstehen.png" alt="Bitcoin verstehen">
+        <img style="aspect-ratio: 1536 / 1024" decoding="async" loading="lazy" src="optimized/logo-bitcoin-verstehen.webp" alt="Bitcoin verstehen">
       </div>
       <div class="logo-item">
-        <img src="logo-die-kryptologen.png" alt="Die Kryptologen">
+        <img style="aspect-ratio: 2172 / 724" decoding="async" loading="lazy" src="optimized/logo-die-kryptologen.webp" alt="Die Kryptologen">
       </div>
       <div class="logo-item">
-        <img src="logo-vienna-blockchain-week.png" alt="Vienna Blockchain Week">
+        <img style="aspect-ratio: 1350 / 1165" decoding="async" loading="lazy" src="optimized/logo-vienna-blockchain-week.webp" alt="Vienna Blockchain Week">
       </div>
     </div>
   </section>

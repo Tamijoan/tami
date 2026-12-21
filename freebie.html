@@ -334,6 +334,11 @@
       width:58%; height:100%; object-fit:cover; object-position:center 13%;
       mask-image:linear-gradient(to right, transparent, #000 36%);
     }
+    @media (min-width:851px) {
+      .guide-header .cover {
+        width:auto; max-width:58%; aspect-ratio:3 / 4; object-position:center 45%;
+      }
+    }
     .signup { padding:clamp(1.5rem,3.6vw,4rem); background:rgba(3,27,43,.75); border:1px solid var(--line); border-radius:2rem; }
     .signup input:not([type=checkbox]) { display:block; width:100%; padding:1rem; margin-top:1rem; border:1px solid rgba(164,219,214,.55); border-radius:.65rem; color:white; background:rgba(255,255,255,.045); font:inherit; }
     .signup input::placeholder { color:rgba(255,255,255,.78); }

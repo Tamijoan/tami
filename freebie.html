@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" href="favicon-tami.png?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <title>Krypto-Steuer-Leitfaden — Tami Mönnig</title>
+  <meta name="description" content="Die wichtigsten Strategien, um teure Fehler zu vermeiden und dem Finanzamt immer einen Schritt voraus zu sein.">
+  <style>
+    /* GRUNDEINSTELLUNGEN */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #031b2b;
+      --white: #f7f6f4;
+      --muted: rgba(245,243,239,.55);
+      --line: rgba(245,243,239,.17);
+      --sea-glass: #a4dbd6;
+
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter', Arial, sans-serif;
+
+      --display: clamp(3.4rem,6vw,7rem);
+      --body: .95rem;
+      --meta: .6rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      background:
+        radial-gradient(
+          ellipse at 90% 20%,
+          rgba(19,115,132,.23),
+          transparent 45%
+        ),
+        linear-gradient(
+          155deg,
+          #031b2b 0%,
+          #073b50 50%,
+          #031b2b 100%
+        );
+
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      min-height: 94px;
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--black);
+      position: relative;
+      z-index: 20;
+    }
+
+    nav .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav .brand-main {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.025em;
+      color: var(--white);
+    }
+
+    nav .brand-sub {
+      font-family: var(--sans);
+      font-size: .55rem;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: .38em;
+      color: var(--sea-glass);
+    }
+
+    nav .links {
+      display: flex;
+      align-items: center;
+      gap: 1.7rem;
+    }
+
+    nav .links a {
+      font-size: var(--meta);
+      color: var(--muted);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+
+    nav .links a:hover,
+    nav .links a.active {
+      color: var(--white);
+    }
+
+    /* KONTAKT IN DER HAUPTNAVIGATION */
+
+    .nav-contact {
+      padding: .7rem .95rem;
+      border-radius: 999px;
+      background: var(--sea-glass);
+      box-shadow:
+        0 0 0 1px rgba(164,219,214,.35),
+        0 8px 22px rgba(164,219,214,.14);
+      color: #031b2b !important;
+      font-weight: 500;
+      transition:
+        transform .2s ease,
+        background-color .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .nav-contact:hover,
+    .nav-contact:focus-visible {
+      background: var(--white);
+      color: #031b2b !important;
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 0 1px rgba(247,246,244,.45),
+        0 10px 26px rgba(164,219,214,.2);
+    }
+
+
+    /* MOBILER MENÜ-BUTTON */
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: .75rem 1rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .nav-toggle-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .nav-toggle-icon span {
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--sea-glass);
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    .nav-toggle[aria-expanded="true"]
+    .nav-toggle-icon span:first-child {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"]
+    .nav-toggle-icon span:last-child {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 1.2rem 2.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid var(--line);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(245,243,239,.35);
+    }
+
+    footer .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer a:hover {
+      color: var(--white);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      :root {
+        --display: clamp(3rem,12vw,5rem);
+        --body: .95rem;
+        --meta: .6rem;
+      }
+
+      nav {
+        min-height: 76px;
+        padding: 1rem 1.2rem;
+        gap: 1rem;
+      }
+
+      nav .brand-main {
+        font-size: 1.5rem;
+      }
+
+      /* DROPDOWN-MENÜ WIE INTERNATIONAL.HTML */
+
+      .nav-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+      }
+
+      nav .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: .7rem 1.2rem 1.6rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #031b2b;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 22px 45px rgba(0,0,0,.3);
+        z-index: 50;
+      }
+
+      nav .links.open {
+        display: flex;
+      }
+
+      nav .links a {
+        display: flex;
+        align-items: center;
+        min-height: 58px;
+        padding: 1rem .3rem;
+        border-bottom: 1px solid rgba(185,229,235,.15);
+        font-size: .75rem;
+        line-height: 1.5;
+        letter-spacing: .14em;
+        color: rgba(247,246,244,.78);
+      }
+
+      nav .links a:last-child {
+        border-bottom: 0;
+      }
+
+      nav .links a.active,
+      nav .links a[aria-current="page"],
+      nav .links a:hover {
+        color: var(--sea-glass);
+      }
+
+
+      footer { flex-direction: column; padding: 1.5rem 1.2rem; }
+      nav .links .nav-contact { justify-content:center; margin-top:.8rem; }
+    }
+
+    footer { font-size:var(--meta); }
+    main { line-height:1.75; color:rgba(247,246,244,.83); }
+    h1,h2,h3,.signature { font-family:var(--serif); font-weight:400; letter-spacing:-.035em; line-height:1.02; color:var(--white); text-wrap:balance; }
+    h1 { font-size:clamp(3.5rem,6.65vw,7.6rem); }
+    h2 { font-size:clamp(2.8rem,4.8vw,5.6rem); }
+    h3,.signature { font-size:clamp(2rem,2.65vw,3.3rem); }
+    em { color:var(--sea-glass); }
+    strong { font-weight:500; color:var(--white); }
+    p + p, h2 + p, h3 + p, blockquote { margin-top:1.3rem; }
+    .wrap { width:min(91%,1440px); margin:auto; padding-block:clamp(4rem,7vw,8rem); }
+    .split { display:grid; grid-template-columns:1.06fr 1fr; gap:6vw; align-items:center; }
+    .split > * { min-width:0; }
+    .waves { background:linear-gradient(115deg,rgba(3,27,43,.92),rgba(3,27,43,.72)),url('about-story-bg.jpg') center / cover no-repeat; }
+    main section { border-bottom:1px solid var(--line); }
+    .intro { font:400 clamp(1.8rem,2.6vw,3rem)/1.13 var(--serif); letter-spacing:-.02em; color:var(--white); }
+    blockquote { padding-left:1.3rem; border-left:2px solid var(--sea-glass); }
+    .button { display:inline-flex; justify-content:center; align-items:center; max-width:100%; margin-top:2rem; padding:1.1rem 1.65rem; border:0; border-radius:999px; color:var(--black); background:var(--sea-glass); font:500 .7rem/1.6 var(--sans); text-align:center; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:background .2s,transform .2s; }
+    .button:hover { background:var(--white); transform:translateY(-2px); }
+    .note { display:inline-block; text-decoration:underline; text-underline-offset:.3em; margin:1.6rem 0 0 1rem; font-size:.88rem; }
+    .tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; margin-top:3rem; list-style:none; counter-reset:part; }
+    .tiles > * { padding:clamp(1.5rem,2.4vw,3rem); border:1px solid var(--line); border-radius:2rem; background:rgba(3,27,43,.32); overflow-wrap:anywhere; hyphens:auto; }
+    .tiles > *::before { display:block; counter-increment:part; content:counter(part,decimal-leading-zero); font-size:.72rem; letter-spacing:.2em; color:var(--sea-glass); margin-bottom:2rem; }
+    .check { list-style:none; margin-top:1rem; }
+    .check li { border-top:1px solid var(--line); padding:.9rem 0 .9rem 1.6rem; position:relative; }
+    .check li::before { content:"•"; position:absolute; left:0; color:var(--sea-glass); }
+    .author { display:flex; align-items:center; gap:1.4rem; padding-block:3rem; font-size:.87rem; }
+    .author img { width:5.6rem; height:5.6rem; object-fit:cover; object-position:center 10%; border-radius:50%; }
+    .signature { display:block; margin-bottom:.45rem; }
+    .cover { width:100%; height:auto; display:block; border-radius:2rem; }
+    .signup { padding:clamp(1.5rem,3.6vw,4rem); background:rgba(3,27,43,.75); border:1px solid var(--line); border-radius:2rem; }
+    .signup input:not([type=checkbox]) { display:block; width:100%; padding:1rem; margin-top:1rem; border:1px solid rgba(164,219,214,.55); border-radius:.65rem; color:white; background:rgba(255,255,255,.045); font:inherit; }
+    .signup input::placeholder { color:rgba(255,255,255,.78); }
+    .consent { display:flex; align-items:flex-start; gap:.8rem; font-size:.83rem; line-height:1.6; margin-top:1.4rem; }
+    .consent input { flex:none; width:1.1rem; height:1.1rem; margin-top:.15rem; accent-color:var(--sea-glass); }
+    .consent a { color:var(--sea-glass); text-decoration:underline; overflow-wrap:anywhere; }
+    .signup .button { width:100%; }
+    @media (max-width:1150px) {
+      .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      nav .links { gap:.8rem; }
+      nav { padding-inline:1.2rem; gap:1rem; }
+    }
+    @media (max-width:850px) {
+      .split { grid-template-columns:1fr; gap:2.5rem; }
+      .wrap { width:calc(100% - 2.4rem); }
+      .cover { max-width:26rem; margin:auto; }
+      nav .links { gap:0; }
+      h1 { font-size:clamp(2.7rem,11vw,5.2rem); }
+      h2 { font-size:clamp(2.2rem,8vw,4rem); }
+      main { overflow-wrap:anywhere; hyphens:auto; }
+    }
+    @media (max-width:620px) {
+      .tiles { grid-template-columns:1fr; }
+      .author { flex-direction:column; text-align:center; }
+      .note { display:block; margin-left:0; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav aria-label="Hauptnavigation">
+    <a
+      class="brand"
+      href="index.html"
+      aria-label="Tami Joan Mönnig – Startseite"
+    >
+      <span class="brand-main">TAMI JOAN</span>
+      <span class="brand-sub">MÖNNIG</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+      aria-label="Menü öffnen"
+    >
+      <span class="nav-toggle-label">Menü</span>
+      <span class="nav-toggle-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <div class="links" id="main-navigation">
+      <a href="index.html">Übersicht</a>
+      <a href="about.html">Über Tami</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="international.html">International</a>
+      <a href="astrologie.html">Astrologie × Finanzen</a>
+
+      <a
+        href="https://www.krypto-steuern.net/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Krypto-Steuern &#8599;&#65038;
+      </a>
+      <a
+        class="nav-contact"
+        href="mailto:info@krypto-steuern.net?subject=Anfrage%20%C3%BCber%20tami-joan.net"
+      >Kontakt aufnehmen</a>
+    </div>
+  </nav>
+
+  <main>
+    <section>
+      <div class="wrap split">
+        <div>
+          <h1>Hol dir den mini Krypto-Steuer Guide <em>für fortgeschrittene Investoren.</em></h1>
+          <p class="intro">Die wichtigsten Strategien, um teure Fehler zu vermeiden und dem Finanzamt immer einen Schritt voraus zu sein.</p>
+        </div>
+        <img class="cover" src="https://wondrous-lemonchiffon-turkey-71.hostingersite.com/wp-content/uploads/2025/10/Mockup-Freebie-Tami-1024x1024.png" width="1024" height="1024" alt="Vorschau des Krypto-Steuer Guides" fetchpriority="high">
+      </div>
+    </section>
+    <section class="waves">
+      <div class="wrap split">
+        <div>
+          <h2>Das Problem:</h2>
+          <p>Die Steuersituation bei Krypto ist ein Minenfeld. Ein falscher Schritt und du stehst plötzlich mit einem Strafverfahren da – oder lässt tausende Euro Optimierungspotenzial liegen, weil niemand dir die wirklich relevanten Strategien zeigt.</p>
+        </div>
+        <form class="signup" action="https://assets.mailerlite.com/jsonp/1408654/forms/168152090278888860/subscribe" method="post" target="_blank" rel="noopener" aria-labelledby="signup-title">
+          <h2 id="signup-title" class="intro"><em>Mach’s besser:</em><br>Sichere dir jetzt den kompakten Guide!</h2>
+          <input type="text" name="fields[name]" autocomplete="given-name" aria-label="Vorname" placeholder="Vorname" required>
+          <input type="text" name="fields[last_name]" autocomplete="family-name" aria-label="Nachname" placeholder="Nachname" required>
+          <input type="email" name="fields[email]" autocomplete="email" aria-label="Email" placeholder="Email" required>
+          <label class="consent">
+            <input type="checkbox" required>
+            <span>Mit dem Download dieses Guides stimme ich zu, regelmäßig den Newsletter per E-Mail erhalten. Die Abmeldung vom Newsletter ist jederzeit über den Link in der Fußzeile in den Newsletter-Emails möglich. Es gilt die <a href="https://wondrous-lemonchiffon-turkey-71.hostingersite.com/index.php/imprint/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung.</a></span>
+          </label>
+          <input type="hidden" name="ml-submit" value="1">
+          <input type="hidden" name="anticsrf" value="true">
+          <button class="button" type="submit">Jetzt dem Finanzamt einen Schritt voraus sein!</button>
+        </form>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <h2>In diesem kompakten Guide <em>bekommst du:</em></h2>
+        <ul class="tiles">
+          <li><strong>Die wichtigsten Strategien aus meinen Krypto-Steuer-Events</strong> – kompakt, verständlich und sofort anwendbar.</li>
+          <li><strong>Praxiswissen, das dich vor teuren Fehlern schützt</strong> und dafür sorgt, dass du steuerlich immer einen Schritt voraus bist.</li>
+          <li><strong>Einen klaren Überblick über aktuelle Steuerregeln,</strong> inklusive der neuen BMF-Vorgaben, Haltefristen und Staking-Regeln.</li>
+          <li><strong>Exklusive Tool-Tipps,</strong> welche Software dir hilft, Zeit zu sparen und dein Reporting sauber aufzusetzen.</li>
+          <li><strong>Fragen und Antworten</strong> aus den Live Calls</li>
+          <li><strong>Und das Beste:</strong> Du bekommst nicht nur das PDF, sondern bleibst mit meinem Newsletter auch künftig über alle wichtigen Steuer-Updates und Strategien im Krypto-Bereich informiert.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="waves">
+      <div class="wrap">
+        <p class="intro">Die Krypto-Welt verändert sich ständig,<br><em>deine Steuerstrategie sollte das auch tun.</em></p>
+      </div>
+    </section>
+    <div class="wrap author">
+      <img src="speaking-format-podcast.webp" alt="Tami Mönnig" width="90" height="90" loading="lazy">
+      <p><span class="signature">Tami Mönnig</span>Ex-EY Krypto-Steuerexpertin | Selbst seit 2014 im Krypto-Space</p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <span>© 2026 Tami Mönnig</span>
+
+    <div class="links">
+      <a
+        href="https://www.linkedin.com/in/tami-moennig/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >LinkedIn</a>
+
+      <a
+        href="https://www.instagram.com/tami.moennig/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Instagram</a>
+
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </footer>
+
+  <!-- MOBILE NAVIGATION SCRIPT -->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const nav = document.querySelector('nav');
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('#main-navigation');
+      const navLabel = document.querySelector('.nav-toggle-label');
+
+      if (!nav || !navToggle || !navLinks || !navLabel) {
+        return;
+      }
+
+      function setMenuOpen(isOpen) {
+        navLinks.classList.toggle('open', isOpen);
+
+        navToggle.setAttribute(
+          'aria-expanded',
+          String(isOpen)
+        );
+
+        navToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Menü schließen' : 'Menü öffnen'
+        );
+
+        navLabel.textContent = isOpen ? 'Schließen' : 'Menü';
+      }
+
+      navToggle.addEventListener('click', () => {
+        const isOpen =
+          navToggle.getAttribute('aria-expanded') === 'true';
+
+        setMenuOpen(!isOpen);
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('click', event => {
+        if (!nav.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          setMenuOpen(false);
+          navToggle.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 850) {
+          setMenuOpen(false);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

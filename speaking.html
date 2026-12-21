@@ -1069,6 +1069,31 @@
       .format-konferenz::before { background-position: center 88%; }
       .format-interview::before { background-position: center top; }
     }
+
+    .hero-copy .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2.5rem;
+      padding: 1.1rem 1.65rem;
+      border: 1px solid var(--sea-glass);
+      border-radius: 999px;
+      background: var(--sea-glass);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: center;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .hero-copy .button:hover {
+      background: var(--white);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 
@@ -1146,6 +1171,8 @@
           bis hin zu internationalen
           Konferenzen, Panels und Podcasts.
         </p>
+
+        <a class="button" href="mailto:info@krypto-steuern.net?subject=Speaking-Anfrage">Als Speakerin anfragen →</a>
       </div>
     </section>
 

@@ -869,6 +869,31 @@
       .journey-card-speaking::before { background-position: center top; }
       .journey-card-international::before { background-position: center 12%; }
     }
+
+    .hero-copy .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2.5rem;
+      padding: 1.1rem 1.65rem;
+      border: 1px solid var(--sea-glass);
+      border-radius: 999px;
+      background: var(--sea-glass);
+      color: var(--ocean-deep);
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: center;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .hero-copy .button:hover {
+      background: var(--white);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 
@@ -936,6 +961,8 @@
               Steuerrechtlerin mit Fokus auf Krypto-Steuern.
               Ich passe in keine Schublade – und ehrlich gesagt wollte ich da auch nie rein.
             </p>
+
+            <a class="button" href="mailto:info@krypto-steuern.net?subject=Anfrage%20%C3%BCber%20tami-joan.net">Kontakt aufnehmen</a>
           </div>
         </div>
 
